@@ -1,0 +1,718 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.98 0.002 247.839);
+  --foreground: oklch(0.15 0.02 247.839);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.02 247.839);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.02 247.839);
+  --primary: oklch(0.42 0.19 262.87);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.65 0.14 192.94);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.92 0.01 247.839);
+  --muted-foreground: oklch(0.5 0.02 247.839);
+  --accent: oklch(0.65 0.14 192.94);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.65 0.16 28.46);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0.01 247.839);
+  --input: oklch(0.97 0.01 247.839);
+  --ring: oklch(0.42 0.19 262.87);
+  --chart-1: oklch(0.65 0.14 192.94);
+  --chart-2: oklch(0.42 0.19 262.87);
+  --chart-3: oklch(0.58 0.13 142);
+  --chart-4: oklch(0.48 0.15 28.46);
+  --chart-5: oklch(0.72 0.11 89.39);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.15 0.02 247.839);
+  --sidebar-foreground: oklch(1 0 0);
+  --sidebar-primary: oklch(0.65 0.14 192.94);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.65 0.14 192.94);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.25 0.02 247.839);
+  --sidebar-ring: oklch(0.65 0.14 192.94);
+}
+
+.dark {
+  --background: oklch(0.08 0.01 247.839);
+  --foreground: oklch(0.97 0.01 247.839);
+  --card: oklch(0.15 0.02 247.839);
+  --card-foreground: oklch(0.97 0.01 247.839);
+  --popover: oklch(0.15 0.02 247.839);
+  --popover-foreground: oklch(0.97 0.01 247.839);
+  --primary: oklch(0.75 0.16 192.94);
+  --primary-foreground: oklch(0.08 0.01 247.839);
+  --secondary: oklch(0.68 0.15 192.94);
+  --secondary-foreground: oklch(0.08 0.01 247.839);
+  --muted: oklch(0.35 0.02 247.839);
+  --muted-foreground: oklch(0.72 0.02 247.839);
+  --accent: oklch(0.75 0.16 192.94);
+  --accent-foreground: oklch(0.08 0.01 247.839);
+  --destructive: oklch(0.68 0.17 28.46);
+  --destructive-foreground: oklch(0.97 0.01 247.839);
+  --border: oklch(0.25 0.02 247.839);
+  --input: oklch(0.2 0.02 247.839);
+  --ring: oklch(0.75 0.16 192.94);
+  --chart-1: oklch(0.75 0.16 192.94);
+  --chart-2: oklch(0.72 0.15 262.87);
+  --chart-3: oklch(0.65 0.14 142);
+  --chart-4: oklch(0.70 0.17 28.46);
+  --chart-5: oklch(0.78 0.13 89.39);
+  --sidebar: oklch(0.12 0.02 247.839);
+  --sidebar-foreground: oklch(0.97 0.01 247.839);
+  --sidebar-primary: oklch(0.75 0.16 192.94);
+  --sidebar-primary-foreground: oklch(0.08 0.01 247.839);
+  --sidebar-accent: oklch(0.75 0.16 192.94);
+  --sidebar-accent-foreground: oklch(0.08 0.01 247.839);
+  --sidebar-border: oklch(0.25 0.02 247.839);
+  --sidebar-ring: oklch(0.75 0.16 192.94);
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Fade in animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Slide up animations */
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Scale animation */
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Smooth theme transition */
+  * {
+    @apply transition-colors duration-300;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.6s ease-out;
+  }
+
+  /* Stagger animations for multiple items */
+  .animate-stagger-container > * {
+    animation: slideUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  .animate-stagger-container > *:nth-child(1) { animation-delay: 0.05s; }
+  .animate-stagger-container > *:nth-child(2) { animation-delay: 0.1s; }
+  .animate-stagger-container > *:nth-child(3) { animation-delay: 0.15s; }
+  .animate-stagger-container > *:nth-child(4) { animation-delay: 0.2s; }
+  .animate-stagger-container > *:nth-child(5) { animation-delay: 0.25s; }
+
+  /* Hover scale effect */
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-105;
+  }
+
+  /* Hover glow effect */
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-lg hover:border-primary/50;
+  }
+
+  /* Hide scrollbar but allow scrolling */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Card hover lift effect */
+  .card-hover {
+    @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  /* Smooth card transition */
+  .card-transition {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  /* Advanced border animation on hover */
+  .border-hover {
+    @apply relative transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  /* Bounce animation */
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Pulse animation */
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  /* Rotate animation */
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Glow animation */
+  @keyframes glow {
+    0%, 100% {
+      box-shadow: 0 0 5px rgba(79, 172, 254, 0.5);
+    }
+    50% {
+      box-shadow: 0 0 20px rgba(79, 172, 254, 0.8);
+    }
+  }
+
+  /* Shimmer animation */
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  /* Flip animation */
+  @keyframes flipIn {
+    from {
+      opacity: 0;
+      transform: perspective(400px) rotateY(90deg);
+    }
+    to {
+      opacity: 1;
+      transform: perspective(400px) rotateY(0deg);
+    }
+  }
+
+  /* Animate bounce */
+  .animate-bounce-custom {
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  /* Animate pulse */
+  .animate-pulse-custom {
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* Animate rotate */
+  .animate-rotate {
+    animation: rotate 6s linear infinite;
+  }
+
+  /* Animate glow */
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+
+  /* Animate shimmer */
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Animate flip in */
+  .animate-flip-in {
+    animation: flipIn 0.6s ease-out;
+  }
+
+  /* Icon animations */
+  .animate-icon-pulse {
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  .animate-icon-bounce {
+    animation: bounce 1s ease-in-out infinite;
+  }
+
+  /* Card entrance animations */
+  .animate-card-entrance {
+    animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Amount text pop animation */
+  @keyframes popIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-pop-in {
+    animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  /* Wiggle animation */
+  @keyframes wiggle {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-5px);
+    }
+    75% {
+      transform: translateX(5px);
+    }
+  }
+
+  .animate-wiggle {
+    animation: wiggle 0.5s ease-in-out;
+  }
+
+  .animate-wiggle:hover {
+    animation: wiggle 0.5s ease-in-out infinite;
+  }
+
+  /* Button press effect */
+  @keyframes buttonPress {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(0.95);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .btn-press:active {
+    animation: buttonPress 0.3s ease-out;
+  }
+
+  /* Subtle grow on hover */
+  .hover-grow {
+    @apply transition-transform duration-300 hover:scale-[1.02];
+  }
+
+  /* Lift on hover with shadow */
+  .hover-lift {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5;
+  }
+
+  /* Color shift on hover */
+  .hover-color-shift {
+    @apply transition-colors duration-300;
+  }
+
+  /* Expand width on hover */
+  .hover-expand {
+    @apply transition-all duration-300 hover:px-6;
+  }
+
+  /* Smooth click feedback */
+  @keyframes clickFeedback {
+    0% {
+      box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.7);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(79, 172, 254, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(79, 172, 254, 0);
+    }
+  }
+
+  .click-feedback:active {
+    animation: clickFeedback 0.6s ease-out;
+  }
+
+  /* Ripple effect on click */
+  @keyframes ripple {
+    to {
+      opacity: 0;
+      transform: scale(4);
+    }
+  }
+
+  .ripple {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Text highlight on hover */
+  .text-hover-highlight {
+    @apply transition-colors duration-200 hover:text-primary;
+  }
+
+  /* Icon rotation on hover */
+  .icon-hover-rotate {
+    @apply transition-transform duration-300 hover:rotate-12;
+  }
+
+  /* Icon bounce on hover */
+  .icon-hover-bounce {
+    @apply transition-transform duration-300 hover:scale-110;
+  }
+
+  /* Underline animation */
+  @keyframes underlineSlide {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  .underline-hover {
+    position: relative;
+  }
+
+  .underline-hover::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: width 0.3s ease-out;
+  }
+
+  .underline-hover:hover::after {
+    width: 100%;
+  }
+
+  /* Smooth state transitions */
+  .state-transition {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  /* Highlight background on hover */
+  .bg-hover-highlight {
+    @apply transition-colors duration-300 hover:bg-primary/10;
+  }
+
+  /* Border glow on hover */
+  .border-glow-hover {
+    @apply transition-all duration-300 hover:border-primary hover:shadow-[0_0_10px_rgba(79,172,254,0.3)];
+  }
+
+  /* Smooth transform on hover */
+  .smooth-transform {
+    @apply transition-transform duration-300 ease-out;
+  }
+
+  /* Press animation with feedback */
+  @keyframes pressInOut {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(0.97);
+    }
+  }
+
+  .press-feedback:active {
+    animation: pressInOut 0.2s ease-in-out;
+  }
+
+  /* Card hover effects */
+  @keyframes cardHoverGlow {
+    0% {
+      box-shadow: 0 10px 15px -3px rgba(79, 172, 254, 0.1);
+    }
+    50% {
+      box-shadow: 0 20px 25px -5px rgba(79, 172, 254, 0.2);
+    }
+    100% {
+      box-shadow: 0 10px 15px -3px rgba(79, 172, 254, 0.1);
+    }
+  }
+
+  .card-hover-glow:hover {
+    animation: cardHoverGlow 0.6s ease-in-out;
+  }
+
+  /* Advanced card hover with border animation */
+  @keyframes cardBorderFlow {
+    0% {
+      border-color: var(--border);
+    }
+    50% {
+      border-color: var(--primary);
+      box-shadow: 0 0 20px rgba(79, 172, 254, 0.3);
+    }
+    100% {
+      border-color: var(--border);
+    }
+  }
+
+  .card-border-flow:hover {
+    animation: cardBorderFlow 0.8s ease-in-out forwards;
+  }
+
+  /* Enhanced card lift with shadow */
+  .card-enhanced-hover {
+    @apply transition-all duration-500 ease-out;
+  }
+
+  .card-enhanced-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Chart loading skeleton animation */
+  @keyframes skeletonPulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .skeleton-pulse {
+    animation: skeletonPulse 2s ease-in-out infinite;
+    background: linear-gradient(
+      90deg,
+      var(--muted) 25%,
+      rgba(255, 255, 255, 0.2) 50%,
+      var(--muted) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeletonShimmer 2s infinite;
+  }
+
+  @keyframes skeletonShimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* Chart entry animation */
+  @keyframes chartSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .chart-entry {
+    animation: chartSlideIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Button transition effects */
+  @keyframes buttonHoverExpand {
+    0% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(4px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  .btn-hover-pulse:hover {
+    animation: buttonHoverExpand 0.5s ease-in-out;
+  }
+
+  /* Smooth button transition with glow */
+  .btn-glow-transition {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .btn-glow-transition:hover {
+    box-shadow: 0 0 20px rgba(79, 172, 254, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-glow-transition:active {
+    transform: translateY(0);
+    box-shadow: 0 0 10px rgba(79, 172, 254, 0.3);
+  }
+
+  /* Smooth color transition for buttons */
+  .btn-smooth-color {
+    @apply transition-colors duration-400 ease-in-out;
+  }
+
+  /* Loading spinner animation */
+  @keyframes spinnerRotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .spinner-loading {
+    animation: spinnerRotate 1s linear infinite;
+  }
+
+  /* Chart data bar animation */
+  @keyframes barFill {
+    from {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+    to {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+
+  .bar-fill {
+    animation: barFill 0.6s ease-out;
+    transform-origin: bottom;
+  }
+
+  /* Tooltip smooth appearance */
+  @keyframes tooltipFade {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .tooltip-fade {
+    animation: tooltipFade 0.2s ease-out;
+  }
+
+  /* Card shadow intensity transition */
+  .card-shadow-transition {
+    @apply transition-shadow duration-300 ease-out;
+  }
+
+  .card-shadow-transition:hover {
+    @apply shadow-2xl;
+  }
+
+  /* Staggered chart bar animation */
+  .chart-bars-stagger {
+    animation: barFill 0.6s ease-out both;
+  }
+
+  .chart-bars-stagger:nth-child(1) { animation-delay: 0.1s; }
+  .chart-bars-stagger:nth-child(2) { animation-delay: 0.2s; }
+  .chart-bars-stagger:nth-child(3) { animation-delay: 0.3s; }
+  .chart-bars-stagger:nth-child(4) { animation-delay: 0.4s; }
+  .chart-bars-stagger:nth-child(5) { animation-delay: 0.5s; }
+  .chart-bars-stagger:nth-child(6) { animation-delay: 0.6s; }
+  .chart-bars-stagger:nth-child(7) { animation-delay: 0.7s; }
+  .chart-bars-stagger:nth-child(8) { animation-delay: 0.8s; }
+  .chart-bars-stagger:nth-child(9) { animation-delay: 0.9s; }
+  .chart-bars-stagger:nth-child(n+10) { animation-delay: 1s; }
+}
